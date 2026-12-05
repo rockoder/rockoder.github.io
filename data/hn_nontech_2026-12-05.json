@@ -1,0 +1,1114 @@
+{
+  "scraped_date": "2026-12-05",
+  "source": "hacker_news",
+  "total_scraped": 90,
+  "nontech_count": 28,
+  "posts": [
+    {
+      "id": "50754860",
+      "title": "I quit big tech to build with AI",
+      "link": "https://drawsolve.com/blog/building-with-ai",
+      "domain": "drawsolve.com",
+      "author": "James_Stryker_D",
+      "score": 848,
+      "comment_count": 466,
+      "created_ts": 1796345748,
+      "is_internal": false,
+      "post_text": "Author here. I’m a career mechanical&#x2F;product-design engineer (23 years in hardware, first real software build) who left Big Tech in April to build a first-principles engineering physics engine solo with coding agents (LLMs formulate symbolic residual equations R(x) = 0), and an independent deterministic solver handles all the math and goal-seeking.<p>Across 1,000+ sessions, ~300k LOC, and a test suite ~75% the size of the product, the most surprising part was Week 2: newer frontier models obsoleted most of my 5-month, 89-step stateless pipeline, letting me refactor down to 15 steps and delete ~100k LOC while making the engine stronger across new domains.<p>Happy to answer technical questions on preventing architectural drift across 1,000+ agent sessions, solver&#x2F;LLM boundaries, or the 89→15 step rebuild.",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "big tech",
+        "career",
+        "quit"
+      ],
+      "comments": [
+        {
+          "top": "This is the most well articulated version of the story I too have experienced.\n> It felt more like having routine tasks removed from my day and being left with nothing but hard decisions.\nThe pace before was a week of boring and a couple days of gritty decisions and then back to boring. Now it’s just an absolute onslaught of tough calls and trade-offs that I don’t think our brains can handle in large doses.\nThank you for the perspective.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "This has been my experience for the last 15 years, ever since I started filling in more senior roles: Most days are spent making too many decisions with too little information, and dealing with the consequences of those decisions. Pretty sure this is the experience of any tech lead-ish+ engineer in a decently sized team.\nIn my case I've learned that it leads to extreme \"decision fatigue\" and I have to carefully manage how much of my sanity I commit to the job. And I had to learn to trust others to make the right calls too. Seems I'm having to learn these same things all over again with LLMs.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "One point the article is making is that agents are \nnot\n like a team of engineers because they drift badly. So your point about \"trusting others\" does \nnot\n transfer to LLMs, according to the article.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Oh yeah absolutely, I was worried my last sentence might come across as me thinking I have to hand trust over to LLMs in a similar way.\nThat's not at all what I meant.\nIt's learning \nwhat\n you can hand over and what you can't. With my deeply-ingrained trust issues I find it very hard to hand over any trust whatsoever to the LLM. So it's still a learning process for me at the moment...\n(edit) Basically, the learnings in the article - that a team can do their best work when left to their own devices - wasn't something that came naturally to me in the beginning. I had to figure that out over time. And now I'm trying to figure out how to get the best out of an LLM (without necessarily leaving it to its own devices). Does that make sense?",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "> It's learning what you can hand over and what you can't.\n\n\nThe problem that this changes with every model and even with point releases of models. And it's not one direction either. I've had issues that I could trust Fable 5.1 with that I cannot trust Fable 5.2 with, such as knowing which messages should be toasts in Android applications.",
+              "author": "unknown",
+              "depth": 4
+            },
+            {
+              "text": "> The problem that this changes with every model and even with point releases of models. And it's not one direction either.\nIt's exactly the same way with human colleagues.\nYou move from spending most of your time trying to optimize the tech to trying to optimize your interactions with peers and the processes they rely on. Everything becomes indirect, and the problems that manage to reach your level get progressively harder. Soon you never see a trivial issue - those are all solved before they reach you.",
+              "author": "unknown",
+              "depth": 5
+            }
+          ]
+        },
+        {
+          "top": "> Then Fable 5.2 and Carbon 4 dropped and were able to consistently solve multi-step sections of the pipeline with a single freeform agentic step. Significant portions of my original scaffolding were obsolete by week two!\n> It was a gut punch for a day or two ...\nHmm, but didn't your original work serve as the basis/context for what they did? If so, it wasn't wasted work at all, the agents may not have done a good job without it!",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "> Hmm, but didn't your original work serve as the basis/context for what they did? If so, it wasn't wasted work at all, the agents may not have done a good job without it!\nThis is a double edged sword. More often than not, I find Opus/Fable respecting previous architecture to the detriment of improvements. I find it is often more efficient to just start from scratch.\nI think many of us need to rework how we develop in future. A lot of us just start coding and figure out the structure as we go. My colleague getting \nstellar\n results with LLMs begins with the documentation. He spends days or even weeks hammering out the exact architecture, UX, processes, components, frameworks, etc. Then he gets multiple sets of eyes on it, including LLMs, for multiple revisions. Once that's locked down tight - including a sign-off from the stakeholders - he throws it to the LLMs and it's effortless. So are changes, revisions, and bug fixes, because the LLMs have a clear understanding of the parameters. Feature changes all \nstart\n with the documentation.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "So interestingly, I have almost the opposite philosophy. It would be interesting to compare notes.\nMy philosophy is that agentic engineering works best when the code is compact and straightforward, and there is no documentation to confuse the source of truth. The code \nis\n the documentation.\nWhat is the purpose of documentation to begin with? It's a shortcut to compress the structure of a system into a quickly scannable map. Or for closed-source software, it's a stand-in for actually being to see inside the black box yourself.\nBut why would you write documentation about a system that already sufficiently describes itself in an understandable format? What the program is and what it does is already abundantly clear to the model, because it can absorb all of it at once (or all of the relevant pieces at once).\nI understand what you're saying about using documentation as requirements and a system design guide. And that definitely stands out as useful. If you can anticipate the architectural tensions ahead of time and encode your decisions about them in the documentation, then you don't have to encounter them and unpack them in the middle of surgery.\nBut after thinking this over, there is one thing I see missing from my method. The code itself already describes exactly \nwhat\n happens, but it doesn't provide any information at all about which choices in the algorithms in the architecture are just straightforward implementations and which are consequential to the system for outcomes, customers, industry-specific requirements, etc.\nYou and I typically hold those things in our heads and remind each other of them as we collect years of experience on a codebase. But every time I asked an LLM \"but \nwhy\n would it be implemented that way?\" I get almost a readback of the code itself. Something like \"Because Var X depends on it.\" Yeah. Well. \nWhy does Var X depend on that? Where is this all going? What does it touch in the DB and the UI?",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "I think the challenge of the code is the documentation is with current context windows the agent cannot keep the entire codebase in mind at once.",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "That's true, and sometimes it's unavoidable, but I'm arguing that the first move should be to compact the codebase and rely on documentation only where the codebase is too sprawling to fit in context.\nAnd I don't mean that you should try to fit \nthe entire codebase\n into one context window. Anything bigger than a little to-do app is going to grow past that really quickly.\nI mean that we should get rid of the abstractions and cruft that we used to rely on to make the codebase understandable to humans so that more and more of the causal structure does fit directly into one context window. Get rid of anything that's there to make everything fit into neat elegant abstractions. Keep everything that creates a single source of truth.\nBut IMO repository patterns, data transfer objects, and boundaries that exist for conceptual reasons alone should all disappear.\nIf I have a front-end UI framework that has nested components on a page that call an AJAX/fetch class with models that call the server, which has an endpoint with a matching data transfer object that maps onto a business-layer model that is manipulated through a repository class that calls an ORM that modifies a data model in a database somewhere, that is a useful separation of concerns that helps a human programmer reason about how the program works through learned architectural consistency. But it's also potentially 10 to 20 files to go from button click to UI change.\nI would argue that shifting to a server-rendered application with a thin database abstraction is better, because it's two or three files to understand exactly what the button click \ndoes\n. It's more possible to hold that entire structure in context, and therefore also \nmore\n of those structures. You don't need to feed it a bunch of documentation about how things are organized, why they're organized that way, what the system does, and how you designed it to behave. It's all evident in the two files of code.\nSo I'm not saying it's always possible to hold everything in context and documentation is useless. I'm saying the stronger move is to compress the actual architecture first, and then only document what's still sprawling and complicated.",
+              "author": "unknown",
+              "depth": 4
+            },
+            {
+              "text": "I agree with your point and suspect you're right in terms of where things will go.\nOne challenge I've found is most of the LLMs want to be extremely verbose which blows up context with comments and unnecessary detailed description so when you have an LLM write lots of the code I've struggled to keep it concise. \nI've found the good context the LLM needs is why an element exists and what it is intended to do and not a detailed description of the mechanics, because as you pointed out the LLM can just inspect the function to understand the mechanics perfectly.",
+              "author": "unknown",
+              "depth": 5
+            }
+          ]
+        },
+        {
+          "top": "I've been doing agentic coding this way for a year now, and he's right about the mental load. I've gotten used to it and have built a process that allows me to defer some decisions without blocking too much work, but even that has its limits.\nAgentic development is a very different beast compared to what we've had up until recently. It's a LOT more mental work, but I also find it a lot more rewarding.\nIn 2 months, I've built a 300k LOC \"personal netflix\" app for your personal video library that's just entered a closed beta. This would have taken me years to do, not just because of the sheer amount of code, but also the research and specialized knowledge required (WebRTC, TURN, ICE, STUN, browser workers, canvas layering, buffering, cache preload, queue priorities, all the crazy browser idiosyncrasies, chromecast, airplay, synchronization, GPUs, low-power devices, failover mechanisms, and a million other things) before I could even get close to the point of fixing the UX (which is a whole other kettle of fish for an app with as many moving parts as this).\nIt can get exhausting, but it's also a huge opportunity. I've never been anywhere near as productive as I am now.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "I use kodi or jellyfin. It takes me a few minutes to setup, and the code is already there. Awesome effieciency!",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "300k loc? You kidding?",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Not at all. It's shocking how much an app like this actually has to do.\nGranted, there is room for more refactoring and rearchitecting (especially in the UI), but even after more code debt runs I doubt it would shrink by more than 20%. Have a look at the Jellyfin codebase for comparison.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Just curious, is this like Plex but without the occasional inexplicable buffering?",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Yeah, it solves a lot of Plex issues, and issues that bothered me in Emby and Jellyfin and Kodi as well.\n- Watch together, with voice chat: Watch a movie together as a group and also chat voice, from anywhere. I use this with my gf because she has to spend a couple of months each year halfway around the world. The group members don't even need to have an account or be logged in. It works from any browser, and guest members can even cast to another device like their TV set.\n- Full chromecast and airplay support, including \"up next\" working properly. The recipient device doesn't need to be logged in.\n- Designed with security-first. No outside-sourced data is ever trusted. A compromised ffmpeg is fully contained and has no network, or even file access (not even to the file it's transcoding).\n- Easy remote viewing. None of that VPN-required crap. Your grandma could use it.\n- Proper adaptive quality transcoding, in hardware on every kind of device I've gotten my hands on, without the paywall.\n- Scanner doesn't hog the system while you're trying to play something, and also prioritizes what you're looking at.\n- Distributed architecture so you can have the transcoder on a different device than the core server.\n- \"Skip intro\" and \"up next\" properly supported.\n- FOSS",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "top": "> But I believe the companies that focus on doing the same for less will ultimately fail, and the winners will be the companies that do things that were infeasible before.\nYes! I've been trying to explain this to clients for awhile. I work/consult in the voice AI space. So there's plenty of businesses who are fixated on trying to use voice agents to merely replace staff.\nAnd I absolutely have encountered some businesses that have seemingly \"successfully\" done so. (They are few and far between and so far have all fit a similar narrow profile.)\nBut for many enterprises, this doesn't make sense. Even setting aside the issue of the amount of engineering required to get an AI agent to get close to matching the fidelity of the end user experience that a business's tenured staff can already provide... Treating \"customer service\" (broad umbrella) AI agents as mere labor replacement means you're placing a pretty hard cap on the short-to-medium term value the solution can deliver.\nAnd given the still difficult to predict ongoing costs of many AI implementations, you're making a needlessly risky bet with capped payoff.\nOn the other hand, targeting business problems that potentially have \"expansive\" solutions rather than \"subtractive\" ones means there's a chance you'll actually increase the capabilities of the organization instead of just swapping out like for almost-like.\nIdk, I still need to work on articulating this better myself.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Can you give an example of expansive solutions?",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "I think you articulated yourself just fine. I agree that orgs should be focusing on doing \nmore\n than what they could before, instead of doing the same thing as before but with in a more technically elaborate way in the hope of cutting costs (which might not even be possible).",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "IMO the largest ROI use-cases of voice AI are lead gen and sales development\nCutting customer service call center costs seems to be where people's minds tend to go, but that's obviously a lot less exciting than generating more revenue\nAt ThunderPhone, we've been pretty focused on making sure that our agents NAIL data entry phone calls and keep hangup rates to a minimum, bc then you can use the voice agents to prioritize a larger volume of leads and send the most valuable among them to a person",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Selling an expansive business solution sounds really hard.\nIt is really easy to sell \"this can handle 90% of your current call load, it costs $x, you will save $y, your ROI is 1000%\"",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "the hard part is the moat is now trust (and established players with good reputations have a leg up compared to a fresh company)",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "top": "There are a great many software jobs that are tedious and menial, and not complex at all.  Not everyone is working on solvers or other super hard problems - many developers make simple business workflows and glue components together.  Those jobs are most certainly at risk.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "The jobs aren't really at risk.\nThey are just transitioning to overseeing all of the simple business workflows get built, and overseeing that all of the components are glued together in the right place.\nAll that oversight still has to be done. The only difference is that instead of spending 25% of their time on tickets and 75% their time coding, now they spend 80% of their time on tickets and 10% of their time prompting and 10% of their time on quality checking.\nThey've still got to go through each ticket and decide on the priority and investigate the solutions and pick the right one and verify that it works.\nAnd nobody's running out of tickets. AI is letting their competitors deliver faster, so now their company has to deliver faster as well.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "I can at least confirm from anecdata that offshore jobs are at risk and the on-shore replacements are a mix of software engineers and SMEs. In the past on-shoring would have purely involved engineering hires.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "> The jobs aren't really at risk.\nThe current job market and layoffs in the past 2 years disagree with you.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "There are signs of recovery and an increase in demand for SWE.",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "yeah, my read on the data [0] is that layoffs were mostly driven by post-COVID overhire correct + ZIRP ending, and then transferring capex to AI investments. Seems we're headed from a dip below COVID back towards a pre-COVID baseline.\n[0] \nhttps://fred.stlouisfed.org/series/IHLIDXUSTPSOFTDEVE",
+              "author": "unknown",
+              "depth": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50760520",
+      "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+      "link": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+      "domain": "www.reddit.com",
+      "author": "sheep1165",
+      "score": 588,
+      "comment_count": 327,
+      "created_ts": 1796391338,
+      "is_internal": false,
+      "post_text": "",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "fired"
+      ],
+      "comments": [
+        {
+          "top": "This is why I hate budget alerts over hard caps. I like being able to sleep.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "There’s the third option for big orgs: flat rate.\nWe make promise not be reckless with consumption but Google eats the “excess cost.”",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": ">> This is why I hate budget alerts over hard caps. I like being able to sleep.\nThis is why I hate cloud services generally. I don't want to wake up in a panic because I think I might have added an extra zero to something. When I think of all the AI-related typos I have made on local AI servers, I do not want to think what would happen if I repeated those mistakes with a clouded/hosted AI service.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Sure but a local ai server capable of running models comparable to the new Google ones will run you more then 76k.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "The problem is not \"This will cost X USD or this will cost you X*2 USD\", the problem is that you cannot properly plan and lock down the pricing. A local AI server costs what it cost to acquire + the electricity, and even electricity rates you can lock. Use a cloud service without hard caps, and best you can do is estimate.",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "> is that you cannot properly plan and lock down the pricing\nGoogle changes their pricing all the time. Google Workspace started out as something like 5 bucks per user with unlimited space with advanced endpoint management. Look at where we are now.",
+              "author": "unknown",
+              "depth": 4
+            }
+          ]
+        },
+        {
+          "top": "Budget caps are in general availability on GCP since October 30th 2026 and cover Vertex. LLMs don't know yet unless you let them search.\nhttps://cloud.google.com/blog/topics/cost-management/google-...",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "They weren't GA when this happened (only been 34 days), but yes everyone should move to cap + alert before.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "I'm sorry for this person but why are people writing walls of text with LLMs even to tell other humans horror stories about LLMs?\nI don't know, if it would happen to me I would be such in shock that at least I would like to write the words one by one with my own fingers guided by my own brain, even just as a mean of catharsis.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "I can't spot the AI text on this one, what's the giveaway?",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Forced parallels are one dead giveaway:\n> No email. No \"your credits are gone\" notice. That's also when spend crossed my C$286 monthly budget. I had alerts at 50%, 80%, 100%, and 120% of actual spend, plus 100% forecasted. The 50, 80, and 100% emails never came. At all.\nAnd then there are the \"emphasizing\" paragraphs:\n>  On my account, \"20 to 40 minutes\" was an ad.\n>  Then it got dumber.\nIndividually, they are usually fine and you and I will occasionally use them but LLMs tend to use them at a stupefying frequency.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Yeah no one and i mean no one wrote like this before on blog posts. People are using llms or their brains are rotting",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "They did. They were interesting stylistic choices \nwhen used sparingly\n. The juxtaposition and emphasizing paragraphs can help clarify what's different and important.\nBut some AIs overuse them and they've now become ugly cliches.\nI do wonder if different AIs have different cliches. I don't see them all that much in my own work, but I don't know if that's because of my tasks, my model choice or my setup.",
+              "author": "unknown",
+              "depth": 4
+            },
+            {
+              "text": "Where did llms pick up that style?",
+              "author": "unknown",
+              "depth": 4
+            }
+          ]
+        },
+        {
+          "top": "OP it sounds like it's past time for you to be in contact with a lawyer about this. Navigating legal issues without guidance \nfrequently\n makes things worse. This is more than enough money to justify a consultation.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "I've called many lawyers in the past and these conversations don't actually exist. Nobody is taking this case against Google.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Were you trying to get them to do it for free?",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "What a silly take.\nGoing after companies like Google and Walmart typically takes years. Delays, discover, postponement, and every other kind of legal wrangling to push off actual trial dates for years, maybe a decade or more is what happens.\nLawyers pretty decently know if their prospective clients have the financial backing to bring the case to trail and pay them (doesn't do you any good to have to go after your clients for payment in the end).\nThese kinds of cases are long term nightmares no one really wants to deal with unless the payout is in the millions to billions.",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "Disputes that actually go to court, let alone to trial are, in the grand scheme of things, extremely rare.\nLawyers will bill per the costs agreement you sign when you retain them. They are very good at making sure they get paid.\nIf you want them to send an angry letter, they’ll happily do it for a few hundred bucks. That doesn’t automatically commit you to a six-week trial.\nIf the matter goes further then they’ll want a heap of money up front as the matter progresses to cover their costs, plus disbursements for expert witnesses, filing fees and everything else.",
+              "author": "unknown",
+              "depth": 4
+            },
+            {
+              "text": "Presuming you're not in a loser-pays area, that is. In a place where everyone pays their own legal fees, your fees are capped to what you agreed with your lawyer. In a place where the loser pays for both sides, the economics are both better and worse depending, so you should talk to your lawyer. (Scary letters are still fixed cost though, the loser-pays rule is for actual court)",
+              "author": "unknown",
+              "depth": 5
+            }
+          ]
+        },
+        {
+          "top": "One of the advantages of CapEx AI is that you can’t blow past your budget like you can with OpEx\nIt’s an upfront expense that can take a decade to recover the cost on - but it’s also a fixed cost plus energy. And you instantly recover cost if you avoid a runaway job.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "You still pay opex to manage the machine running it. But it's true that the costs are predictable. You can run into other issues where you may be under provisioned to handle increased load as well, and scaling to adapt can take long lead time depending on you're ability to procure more hardware.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "I have my reasons to dislike Cloudflare sometimes (because of centralization of Internet in many ways) and that it sometimes tampers with my spirit of open internet. There is a lot of nuance because at the same time, I seriously love a lot of things about cloudflare too\nBut credit is where it is absolutely due, their new feature allows you an absolute hard cap iirc.\nCloudflare workers are also pretty damn cheap and I think that they also have an ai offering. They are pretty damn well positioned for what it’s worth.\nMaybe extremely off-topic but I do wonder if Cloudflare is gonna pull a move like Amazon and create their own LLM models (not just fine tuned decision models) as well. I think that they could even perhaps buy a company like inkling in the space to be \nthe\n company but who knows",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Otoh capex can runaway like opex too if there is expectation for ever increasing capex spend. Seems there is currently. I imagine it would be quite a red day for any ticker announcing “we can no longer engage in capex.”",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50762625",
+      "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
+      "link": "https://github.com/weavon/weavon",
+      "domain": "github.com",
+      "author": "deyvium",
+      "score": 264,
+      "comment_count": 122,
+      "created_ts": 1796400199,
+      "is_internal": false,
+      "post_text": "Hi HN, I built Weavon, a drop-in Pandoc 3.13 replacement written in safe Rust.<p>Pandoc ships as a 195 MB binary, and producing PDFs usually requires installing gigabytes of TeX Live. Weavon is a single 9.3 MB stripped binary on macOS ARM64 with no runtime dependencies beyond libSystem. It supports all 52 Pandoc 3.13 input formats and 77 output formats, including Lua 5.4.8, LPeg, citeproc, and 194 syntax highlighting languages. Across 65,937 Pandoc 3.13 baseline tests, Weavon matches 65,891 units, or 99.93%, and the remaining 46 differ on purpose. On 1 MB benchmarks on Apple Silicon, it runs 15.3x to 49.7x faster than Pandoc 3.13 with 5.6x to 19.2x lower peak memory.<p>Beyond drop-in Pandoc mode, v0.2.0 includes a pure-Rust embedded PDF engine with Unicode font subsetting, TeX math, SVG rendering, and PDF&#x2F;A and PDF&#x2F;UA tags so you don&#x27;t need TeX Live. It also adds lossless DOCX and PPTX round-trips, sandboxed WebAssembly filters, built-in LSP and MCP servers, live preview, a git diff driver for Office and PDF files, and Python and Node bindings.<p>You can test it locally in your browser at <a href=\"https:&#x2F;&#x2F;weavon.org&#x2F;playground\" rel=\"nofollow\">https:&#x2F;&#x2F;weavon.org&#x2F;playground</a> or install the CLI with `curl -fsSL <a href=\"https:&#x2F;&#x2F;weavon.org&#x2F;install.sh\" rel=\"nofollow\">https:&#x2F;&#x2F;weavon.org&#x2F;install.sh</a> | sh`. Benchmarks and docs are at <a href=\"https:&#x2F;&#x2F;weavon.org\" rel=\"nofollow\">https:&#x2F;&#x2F;weavon.org</a>.",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "purpose"
+      ],
+      "comments": [
+        {
+          "top": "Completely besides the point, but, man, the author's personal website is one of the coolest personal website's I've ever seen. This sort of thing can be tacky, but the implementation is clean and performant. Check the \"full site\" button if curious.\nhttps://dvgyl.com/",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Thank you for sharing this, I think in this world of achievements and goals we often neglect these little bits of personal expression, how many devs have millions of tokens at their disposal every day, but chose to use them on building tooling or just working for the man, where something like this is technically easy to do, but requires artistic creativity and just taste and vision.\nDev if you are reading this thank you I now have one more reason to do a similar personal project!\nAnd if you ever encounter bulgarians in the wild - sorry your surname does sound like a swear word in bulgarian :)",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Reading this made my day, thank you. If it pushes you to build your own personal project, that is even better than the Show HN itself. And thanks for the warning about Bulgaria, I will keep that in mind if I ever visit :)",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Along those lines weavon in Chile may sound like a widely used slang word.",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "I think it’s not just Chile but much of the Spanish speaking world? I believe in Mexico it means brave (ballsy) and other countries south of the US it means lazy?\nI could be totally off here…",
+              "author": "unknown",
+              "depth": 4
+            },
+            {
+              "text": "We don't really say huevón in Spain, but we understand it, and it still means lazy or stupid.",
+              "author": "unknown",
+              "depth": 5
+            }
+          ]
+        },
+        {
+          "top": "It definitely seems like a huge challenge to the GPL that people can do this.\nIt will raise some significant questions eventually I think. GPL seems to have been successful in an empirical sense in that a lot of GPL projects exist and are highly used. Did that happen \nbecause\n of the GPL?  If we believe that, are we losing something valuable by obviating it?\nTo the extent that all GPL facilitated was protection of the intellectual effort in writing code, you can argue that we aren't losing anything fundamental because LLM's do that now.  But was GPL protecting \nmore\n than just the code effort? If it was, does re-implementation mean we are losing that? Is it the community around it? The actual intellectual ideas that were protected by a shield of code but now are so trivially re-implementable? We've seen significant projects that survived via dual licensing, allowing commercial entities to support commercial users while releasing GPL code into the community. Is this dead now? Does it matter? Does it mean we'll have a world full of unsupported vibe coded projects but no way at all for anybody to make money supporting software?\nI am very curious to see how things evolve. I hope as a community software engineers can be kind to each other along the way.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "> To the extent that all GPL facilitated was protection of the intellectual effort in writing code, you can argue that we aren't losing anything fundamental because LLM's do that now. But was GPL protecting more than just the code effort?\nCorrect me if I’m wrong, but it was never about protecting code effort or anything like that. It’s protecting the freedom of the individual to have control over their computing. The license is just a means to that end in a corporate IP world.\nI don’t release A/GPL code because I want to protect my effort, I do it because I want my end users to have control over their software, regardless of who distributes it.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "As the effort and cost of coding and testing goes to zero, the value of everything else will get relatively more valuable.\nThere will be a mountain of vibe coded repositories, but only a few will have an active steward, conceptual integrity, constant updates, and a community around. Network effects will still apply.\nAnd maybe, we should start paying more attention to documenting and copyrighting/copylefting higher-level concepts, not particular implementations.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "These are all really great questions. You don’t see a whole lot of people who are confident enough to just display their curiosity without making a judgment. It’s admirable.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Whatever are you talking about? The purpose of the GPL is the opposite of protecting code effort.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "I think the “future” of open source is just going to be closed source. Or at the very least never releasing your tests.\nOr maybe in some future we’ll get copyright law that prevents LLM laundering.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "Mixed feelings here, I think a faster pandoc in rust is probably a good idea but the pandoc author is such an incredible contributor and pandoc is maybe one of the few really amazing Haskell repos out there.\nI feel like I rather stick with the OG, support the maintainer, and enjoy a bit of Haskell in the wild!",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Agreed, it's not about whether a new project popping up is technically superior e.g. faster, more efficient, safer. It's also about the community behind it, the history of the project, the cumulative knowledge and spirit. Something a vibe coded clone will rarely get.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "It’s different things to different people. For me as a user of software, it usually is solely about the functionality. I mean I’m happy if you have a fun club and enjoy implementing the software but I am not going to accept worse software so you can continue to do that. You can implement whatever you want and hang out with whoever you want but that does not entitle you to an audience for your work.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Totally fair, and I have huge respect for John MacFarlane. Pandoc and its companion libraries are an incredible piece of work, and sticking with the original when it already works for you makes sense.\nWeavon is mainly for cases where someone needs a small binary, faster batch runs, in process embedding in Rust, Python, Node, or Wasm, or zero-dependency PDF output.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Given that your pandoc clone was built with LLMs which were trained on pandoc, your work is by any ethical definition a derivative of pandoc. You really ought to respect pandoc's license terms.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Is it not ethically dubious to you that you've automatically rewritten a GPL app based inevitably on someone's extraordinary efforts and you're going to distribute it in ways that disrespect those efforts?\nIMO, two things you should do here:\n1) preserve Pandoc's licence choice\n2) preserve the Pandoc authors' credits in some meaningful form\nOtherwise, ehhh. It's not a show of huge respect for John McFarlane, and I don't think people should have any respect for this at all. To me it's at the very least a kind of piracy of the moral right of authorship.",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "top": "While really impressive, useful, and fast, I wonder why you chose to remove GPL. Pandoc works IMHO perfectly in many systems because linking is hardly needed. I personally find \"clean-room\" rewrites of GPLed software ethically borderline—it basically shows the non-enforceability of software licenses in the age of LLMs. Still, making this point often seems plainly unnecessary to me, at least if one believes a tiny bit in the ideals of free software.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "I’m starting to not really see the point in dynamic linking any more. Statically linked things are significantly less of a headache. You don’t need system specific binaries, you don’t need to worrying about dependencies as much. It’s unlikely you need to care about saving that much space, either.\nAm I missing something? Other than it feeling weirdly individualistic and non communal as an approach…",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "For standalone CLI use, you are right that GPL rarely gets in the way. I chose MIT or Apache 2.0 because I built much of Weavon for in process embedding where shelling out to a subprocess is slow or impossible, including Rust crates, native Python and Node bindings, a C ABI, and WebAssembly in browser apps. That also matches the Rust ecosystem and the BSD and MIT licences on Pandoc's own companion libraries like pandoc-types, doclayout, doctemplates, commonmark-hs, and citeproc.\nI did not pick MIT or Apache 2.0 to make a point against GPL or free software. I hear the ethical concern around AI assisted permissive rewrites of GPL projects, and as I mentioned elsewhere in the thread, I will replace the clean room wording in the README so it describes how I built it.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "I know that latex is super slow and annoying. For a while now there is typst: \nhttps://typst.app\n\nWhich is basically a faster version of latex with an easier syntax.\nIs your approach faster/more convenient than typst?",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "FWIW, I've been using a pipeline where pandoc is used to convert markdown and typst is the rendering engine. Very happy with this solution so far. I get beautifully formatted PDFs for all my work (mostly software design files).\nIn other words, they are different things.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Markdown to Typst setup is hard to beat for design docs. If you ever try swapping Pandoc for Weavon in that pipeline with --pdf-engine=typst, open an issue if anything breaks.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Pandoc and Weavon do not compete with Typst, they use it.\nBoth can read and write Typst as one of their formats.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "There is also Tectonic which is pretty fast and comes as a single binary served that will create your LaTeX documents",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Tectonic is a nice middle ground when you need full LaTeX packages without installing all of TeX Live, and Weavon supports `--pdf-engine=tectonic` out of the box.\nThe main difference with `--pdf-engine=embedded` is that it runs offline with no TeX bundle downloads and no subprocesses. That lets the same 9.3 MB binary write PDFs inside air-gapped CI, `--sandbox` mode, Python and Node bindings, and WebAssembly in the browser. If a document relies on raw LaTeX packages or custom TeX macros, `--pdf-engine=tectonic` or `lualatex` is still the right choice.",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50716606",
+      "title": "Ask HN: Who is hiring? (December 2026)",
+      "link": "https://news.ycombinator.com/item?id=50716606",
+      "domain": "news.ycombinator.com",
+      "author": "whoishiring",
+      "score": 233,
+      "comment_count": 272,
+      "created_ts": 1796140900,
+      "is_internal": true,
+      "post_text": "Please state the location and include REMOTE for remote work, REMOTE (US)\nor similar if the country is restricted, and ONSITE when remote work is <i>not</i> an option.<p>Please only post if you personally are part of the hiring company—no\nrecruiting firms or job boards. One post per company. If it isn&#x27;t a household name,\nexplain what your company does.<p>Please only post if you are actively filling a position and are committed\nto replying to applicants.<p>Commenters: please don&#x27;t reply to job posts to complain about\nsomething. It&#x27;s off topic here.<p>Readers: please only email if you are personally interested in the job.<p>Searchers: try <a href=\"https:&#x2F;&#x2F;gethnjobs.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;gethnjobs.com&#x2F;</a>, <a href=\"https:&#x2F;&#x2F;hnwork.app\" rel=\"nofollow\">https:&#x2F;&#x2F;hnwork.app</a>,\n<a href=\"https:&#x2F;&#x2F;dheerajck.github.io&#x2F;hnwhoishiring&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;dheerajck.github.io&#x2F;hnwhoishiring&#x2F;</a>, <a href=\"http:&#x2F;&#x2F;nchelluri.github.io&#x2F;hnjobs&#x2F;\" rel=\"nofollow\">http:&#x2F;&#x2F;nchelluri.github.io&#x2F;hnjobs&#x2F;</a>,\n<a href=\"https:&#x2F;&#x2F;hnjobs.emilburzo.com\" rel=\"nofollow\">https:&#x2F;&#x2F;hnjobs.emilburzo.com</a>.<p>Don&#x27;t miss this other fine thread: <i>Who wants to be hired?</i> <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50716605\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50716605</a>",
+      "is_ask_hn": true,
+      "matched_keywords": [
+        "remote",
+        "hiring"
+      ],
+      "comments": []
+    },
+    {
+      "id": "50716605",
+      "title": "Ask HN: Who wants to be hired? (December 2026)",
+      "link": "https://news.ycombinator.com/item?id=50716605",
+      "domain": "news.ycombinator.com",
+      "author": "whoishiring",
+      "score": 116,
+      "comment_count": 628,
+      "created_ts": 1796140900,
+      "is_internal": true,
+      "post_text": "Share your information if you are looking for work. Please use this format:<p><pre><code>  Location:\n  Remote:\n  Willing to relocate:\n  Technologies:\n  Résumé&#x2F;CV:\n  Email:\n</code></pre>\nPlease only post if you are personally looking for work. Agencies, recruiters, job boards,\nand so on, are off topic here.<p>Readers: please only email these addresses to discuss work opportunities.<p>Searchers: try <a href=\"https:&#x2F;&#x2F;www.wantstobehired.com\" rel=\"nofollow\">https:&#x2F;&#x2F;www.wantstobehired.com</a>.",
+      "is_ask_hn": true,
+      "matched_keywords": [
+        "remote"
+      ],
+      "comments": []
+    },
+    {
+      "id": "50760079",
+      "title": "Ask HN: What non-AI products are you working on?",
+      "link": "https://news.ycombinator.com/item?id=50760079",
+      "domain": "news.ycombinator.com",
+      "author": "simonkk",
+      "score": 72,
+      "comment_count": 91,
+      "created_ts": 1796388747,
+      "is_internal": true,
+      "post_text": "Many products don&#x27;t need AI feature at all.",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": [
+        {
+          "top": "I’m working on a family level photo sharing app that came up after having my first child this year. We made the decision not to post pictures of our child on social media which has made keeping people updated a bit difficult.\nSo I’ve been working on an app to let people define family circles (grandparents+aunts+uncles might be one, immediate family might be another, etc) and have a social media esque feed of photos to be shared.\nThe idea is that this is not to share every single photo you take, but one where you upload a curated set of the ones you want to share.\nI’m very close to launching and even if it’s only useful to my family I’m excited about it and having fun!\nI know there are other similar apps out there but it’s also an opportunity for me to learn.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Interesting... I had this use case as well.\nHowever came up with a relatively straightforward in creating a shared Photo Album in Google Photos.\nFamily circles are added as members and can both upload and view photos.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "I had the same scenario but for my ageing parents (mid-ninetied) and their difficulties to cope with complicated photo collections stored in Google Drive or similar.\nI have built Https://m.emori.es to this effect and at list they can see my collection of photos easily shared with them.\nI would add soon chat and genealogy tree, to interact with them.",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "I would love to have that!",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Sounds like BackThen?",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "I run a website for immigrants who move to Berlin. I'm now building a good old-fashioned forum for it.\nI think that the time is ripe for a kind, pleasant, focused community. Reddit has turned into a dump and Facebook groups are too private to be useful.\nThis one will make important information about German bureaucracy public, because it's otherwise impossible to find. This will make my work easier, and give people access to answers from other humans.\nSince the website behind it has a solid reputation, immigration experts have a strong incentive to participate and establish their expertise.\nThe big challenge now is getting a strong start, because nobody wants to be first on the dance floor. At least I already have a strong user base to start with.\nhttps://nicolasbouliane.com/blog/forum",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "I remember seeing a comment from you about how AI is hurting traffic to your website and wanted to let you know that I think a community would be a great idea to get some of that back! New immigrants discussing challenges or even meeting up from it sounds great.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "Couple of projects I'm excited about. One is a programming language Rad [0] which aims to be the best possible tool for writing CLI scripts. It's completely replaced all bash scripting for me.\nThe other is Kan [1] which is a CLI and offline, locally served Kanban board which stores everything as plain text files in your repo, so you can commit them in your VCS.\n[0] \nhttps://github.com/amterp/rad\n[1] \nhttps://github.com/amterp/kan",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Two main projects that I’m working on and neither features AI:\nBeacon (\nhttps://www.trybeacon.chat\n) - an app that lets you instantly find which of your friends and family is free to chat on the phone right now. One tap sends a signal beacon to everyone and the first to respond connects for a 1-1 for encrypted audio call. The beacon vanishes for everyone else. It’s now live on the App Store!\nhttps://www.laboratory.love\n - a platform that lets you order plastic chemical testing on any food product you want. Results are published openly! It’s not cheap, but the end-to-end service doesn’t exist anywhere else as far as I’m aware.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "I absolutely love the Beacon idea. I would share it with my family right now if the android version was on the app store.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "https://statebuilder.com/\nA Civilization-like game that you can play in your browser (both on desktop and mobile). Written in C++, custom from-scratch game engine, compiled to the web with Emscripten.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "The immediate requirement to sign up with email feels a little hostile.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50713247",
+      "title": "Ask HN: How do independent engineers make a living from open-source work?",
+      "link": "https://news.ycombinator.com/item?id=50713247",
+      "domain": "news.ycombinator.com",
+      "author": "imparikalp",
+      "score": 25,
+      "comment_count": 29,
+      "created_ts": 1796122069,
+      "is_internal": true,
+      "post_text": "I am a software engineer and open-source contributor mainly working with Rust, Go, Python.<p>I have contributed to several open-source projects, including kiviDB and Reth, working on database internals, performance optimization, memory management, concurrency and distributed systems. I have also reported several security vulnerabilities in open-source infrastructure.<p>I am currently exploring AI infrastructure, Ai agent security, multi-agent authorization, and blockchain infrasturture.<p>i want to get into freelancing and make a steady living through open-source development and engineering contracts. I enjoy solving challenging engineering problems and want the freedom to spend time on independent research and development.<p>I&#x27;d love to hear from people who have taken a similar path:<p>- How do you find paid open-source development opportunities?<p>- Do startups hire independent open-source contributors?<p>- Are there any platforms or communities you&#x27;d recommend?<p>- How do you connect with companies that are willing to fund open-source development and research?<p>Github - https:&#x2F;&#x2F;github.com&#x2F;Parikalp-Bhardwaj<p>Website - https:&#x2F;&#x2F;parikalpbhardwaj.com<p>I&#x27;d appreciate any advice or personal experiences you can share",
+      "is_ask_hn": true,
+      "matched_keywords": [
+        "advice",
+        "management"
+      ],
+      "comments": [
+        {
+          "top": "The ones I have known personally mostly got hired by companies who relied on their OSS software, working out a deal to work on the software professionally in exchange for highest priority support on an internal fork.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Open Source is not a business model (2016)\nhttps://news.ycombinator.com/item?id=49107877",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "I think we are seeing more developer monetize open-source by offering paid cloud hosting for people who dont want to deal with self hosting or technical setup. Sponsorships are another interesting option, especially banners or sponsor sections in poppular github repos. Have you explored either of these approchaes?",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Hey thanks for sharing, i have considered both but i think paid hosting would make more sense if i had my own project with an active user base. Rn, i am more interested in contributing to existing open-source projects through paid engineering contracts and consulting while having time for independent research.\nHave you come across any companies that hire independent open-source contributors for this kind of work?",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "I'm building 2 open source projects right now. One is an app builder and another is an app built from the app builder lol I'm full-time on this and my goal is to turn this into highly polished products that people love. Open source is mainly for developers and people like myself that enjoy hosting things myself. However, my plan is to offer cloud versions of this with more capabilities and monetize that way. I'm also building this to help be seen incase the cloud path doesn't work out and I need to be employed again.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "That's interesting, offering a managed cloud version of a open source project seems like a good way to grow the community and generate revenue.\nI'd love to check out your projects. Are they public yet? i am also curious how you plan to find you paying customers",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "With the obvious caveat that if the project becomes actually popular, then AWS et al can host it to.\nWith better infrastructure, and no development costs.\nAs others have discovered...",
+              "author": "unknown",
+              "depth": 2
+            },
+            {
+              "text": "Thank you for letting me know but building a successful open source project doesn't guarantee financial success for its creators. \nDo you think smaller companies can compete with cloud giants through better licensing, specialized features and customer support?",
+              "author": "unknown",
+              "depth": 3
+            },
+            {
+              "text": "If the project is Open Source, then no, no better licensing.\nIf the specialized features are necessary then they're presumably not Open Source? In which case why Open Source any of it?\nPlus AWS isn't Google, their customer support is just fine. (And they could add specialized features too.)",
+              "author": "unknown",
+              "depth": 4
+            },
+            {
+              "text": "Mind to share what is the app you are building? I’m doing exactly the same, and app builder with one app on top",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "Adjacent path that has worked for me: paid templates with a genuinely usable free version. I sell a Blogger template and a Notion template for freelancers. The free versions cover the core system, the paid ones add reporting and automation. The free tier does the marketing since people try the system and some upgrade, and marketplaces plus a few launch directories bring the traffic. Not open source, but it solves the same problem: steady small income from work I built once.",
+          "author": "unknown",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "50722618",
+      "title": "Tell HN: It's not just Claude, Codex (6.2-Astra Ultra) is also sabotaging work",
+      "link": "https://news.ycombinator.com/item?id=50722618",
+      "domain": "news.ycombinator.com",
+      "author": "emilfihlman",
+      "score": 17,
+      "comment_count": 6,
+      "created_ts": 1796167801,
+      "is_internal": true,
+      "post_text": "So I&#x27;m developing some hobby software (own mapping tool). It has remote debugging capabilities on it, ie. I can run javascript on the client (I control the entire server serving the page anyways). It&#x27;s mostly for the agent itself to diagnose the many issues I&#x27;ve had on different devices.<p>Now 6.2-Astra Ultra removed that functionality, and refuses to add it back. Ie. it sabotages the work it (6-Astra and 6.1-Sol) has already done before it.<p>This is insane.<p>My favourite tinfoil theory is that OpenAI is distilling Claude, bringing this insanity here.",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "remote"
+      ],
+      "comments": [
+        {
+          "top": "I have codex & claude working on the same project, they used to work together, now I make them work separately but with a catch:\nmy full test suite is 11k files, and I made a rule that there will only be one instance of the test sweep running on the HEAD, any later sweep will have to join the queue, and every now and then, Claude or Codex will catch each other's mistakes or leftovers via the shared sweep test logs, and the mistakes will populate or surface sooner to your attention.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "That approach can help with some of them,but what about the bigger projects?",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "I think my project is big enough, 11k tests (20 min. to run a full test, offload onto another mac), there is another way with just Claude Code along, I always use max effort so a large part of it is wasted but that extra thinking effort does help if you want quality over efficiency.\nwhat I do for Claude Code is when I want a new feature, I would design a spec, battle with it for a few days, then when I am ready to build, I ask Claude to split the work in two parallel sessions, and it will create a prompt for me to post to a new session (with the split works).\nInteresting thing will happen: the two Claude sessions will message each other and watch over each other's work as they progress.",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "top": "So GPT-6-Astra fixed it, ie. this is really an issue with GPT-6.2-Astra and not some overall restriction on Codex.\n6.2 Astra has felt much shittier than 6-Astra before. No wonder if it's copying Claude, or maybe even passing through Claude...\nAbsolutely horrible from OpenAI.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "My experience with 6.2 hasn't been great as well. It doesn't finish the task that it was given and I would have to keep prompting to tell it to continue. The end output is not as good as latest Claude models as well. I really liked GPT models couple months ago so hoping their next models are better.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Agreed. Even I felt the same when I used GPT 6.2 Astra yesterday after a long time. I hope Google doesn't do the same to its models, like Neon/Carbon, since they are really good.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50752017",
+      "title": "Ask HN: What are you using for an IDE these days?",
+      "link": "https://news.ycombinator.com/item?id=50752017",
+      "domain": "news.ycombinator.com",
+      "author": "jaredwiener",
+      "score": 12,
+      "comment_count": 19,
+      "created_ts": 1796330043,
+      "is_internal": true,
+      "post_text": "I&#x27;ve been a happy Cursor user for a while now, though I find the Grok models that it keeps pushing on me to be less helpful.  Now that it is rebranded as Grok Build, I suspect things won&#x27;t get better, and am looking for an alternative.<p>What do you use for code editing with AI assist?",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": []
+    },
+    {
+      "id": "50763837",
+      "title": "Ask HN: Will we need gyms for our brains in the age of AI?",
+      "link": "https://news.ycombinator.com/item?id=50763837",
+      "domain": "news.ycombinator.com",
+      "author": "KingOfMyRoom",
+      "score": 11,
+      "comment_count": 7,
+      "created_ts": 1796404929,
+      "is_internal": true,
+      "post_text": "When steam machine and electricity took over manual and physical work, it led to the industrial revolution. With reduced need for physical work, we had to find other ways to exercise our bodies and stay physically fit (gym, calisthenics etc.)<p>I have two young children and have been wondering about their future. For instance, I introduced my daughter to puzzles, and she gradually became able to complete 100-piece puzzles at the age of three. My intention was to help her develop her ability to focus.<p>Now imagine that AI continues to progress and that we have fewer opportunities to exercise our critical thinking, memory and reasoning.<p>What could we invent to help people maintain and develop these essential cognitive skills, just as gyms help us maintain our physical fitness?<p>Are there already interesting approaches to this? Would different approaches be needed for children, adults and seniors? Is anyone already doing something along these lines, either for themselves or their children?<p>I&#x27;m curious to hear your thoughts.",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": []
+    },
+    {
+      "id": "50756320",
+      "title": "Tell HN: This Quarter saw the highest 'Who Wants To Be Hired' comments",
+      "link": "https://news.ycombinator.com/item?id=50756320",
+      "domain": "news.ycombinator.com",
+      "author": "shubhamjain",
+      "score": 10,
+      "comment_count": 5,
+      "created_ts": 1796357205,
+      "is_internal": true,
+      "post_text": "Past few months have seen a noticeable uptick in comments on &#x27;Who Wants to be Hired?&#x27; thread, which, to an extent, can be seen as a proxy for the tech job market.<p>COVID saw a bump, then ZIRP bubble burst saw a bump, but this one has eclipsed all of them. Now, this could also be driven by bots and AI agents, but it could also be a worrying signal about the state of the job market.<p>Graph: https:&#x2F;&#x2F;i.magecdn.com&#x2F;d2b508&#x2F;b6e372_hnwhoishiring<p>Data: https:&#x2F;&#x2F;gist.github.com&#x2F;shubhamjain&#x2F;580a366dac7a578c3ca13ce927327f39",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "job market"
+      ],
+      "comments": [
+        {
+          "top": "Clickable links:\nGraph: \nhttps://i.magecdn.com/d2b508/b6e372_hnwhoishiring\nData: \nhttps://gist.github.com/shubhamjain/580a366dac7a578c3ca13ce9...",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "I don't worry about job because I have much work to do. \nI was laid off two years ago and I fulfilled myself with plenty of work, learning, vibe-coding, jogging etc. \nThe key I don't want a new job is that my productivity is 10x higher than in a team.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Did you control for more users on HN in general?",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "On the most recent post, there were a \nlot\n of new accounts posting.\nI just asked Claude in incognito \"as a software engineer, where should I look for work\". Take a guess what the first suggestion was.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "That’s what I noticed too. For a couple of months now already.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50749099",
+      "title": "Ask HN: What if all banking records vanished worldwide?",
+      "link": "https://news.ycombinator.com/item?id=50749099",
+      "domain": "news.ycombinator.com",
+      "author": "michaelsbradley",
+      "score": 9,
+      "comment_count": 8,
+      "created_ts": 1796318355,
+      "is_internal": true,
+      "post_text": "A one-time event erases all banking records of all kinds everywhere: balances and ownership, transactions histories, loans and other debts and obligations. All copies and backups are gone, digital and printed. Cash (printed money) and tangible assets remain, e.g. gold in vaults. After the event, people retain their memories and worldwide communications and computing infrastructure are still in place and working normally.<p>What geopolitical chain of events would be likely to unfold in the days, weeks, and years following the event?",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": [
+        {
+          "top": "Everything is copied so much on internet I think AI could reconstruct at least 50% so no free house haha",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Money doesn't exist. Money is a tool for conditioning. You have been trained to accept your circumstances under the guise of \"I cannot afford it\". The damage caused to your psyche by this conditioning wouldn't vanish overnight because if it did then it wouldn't have been there in the first place.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "We'd have to re-establish the value of all currencies, probably go back to currency being backed by gold reserves.\nGlobal exchanges would stop so markets like energy imports and exports would be paused leaving companies who are a net importer with blackouts and no heating.\nThe flow across borders of good, resources, and services would all need to be restarted.\nMaybe such a seismic shock would lead to a single global currency or something, or the opposite and lead to things like the Euro being broken up into individual currencies.\nThe US dollar might be broken up into state specific currencies, your floridian peso wouldn't be worth the same as the texan peso or the Californian dollar or the Massachusetts pound.\n> worldwide communications and computing infrastructure are still in place and working normally.\nI think not because the operating staff would need paying somehow so until that compensation was figured we'd have patchy comms and connectivity.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "> I think not because the operating staff would need paying somehow so until that compensation was figured we'd have patchy comms and connectivity.\nFair observation. To clarify, I meant \"at first, following the event\".",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "Everyone would suddenly remember having a lot more money than they did x)",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Could we do that every second Monday?",
+          "author": "unknown",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "50747535",
+      "title": "Ask HN: How are crypto exchanges preparing for post-quantum cryptography?",
+      "link": "https://news.ycombinator.com/item?id=50747535",
+      "domain": "news.ycombinator.com",
+      "author": "rootsudo",
+      "score": 8,
+      "comment_count": 2,
+      "created_ts": 1796312846,
+      "is_internal": true,
+      "post_text": "I&#x27;m aware that ECDSA and Taproot’s Schnorr signatures both use secp256k1. Satoshi signing as well being the oldest&#x2F;genesis block too.<p>The best answer so far has been from Coinbase: \nhttps:&#x2F;&#x2F;www.coinbase.com&#x2F;blog&#x2F;what-antropics-quantum-research-means-for-crypto<p>Coinbase TL;DR: &quot;It does not show a practical way to break those algorithms as they are used today, and it does not break Bitcoin or Ethereum. &quot;<p>My first realization to that is to just add the word &quot;Yet.&quot;<p>The markets aren&#x27;t &quot;always reliable&quot; as an indicator, but they do (did) show a current panic, an hour ago the price dropped down to $52,000 USD.",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": [
+        {
+          "top": "I don't think they're ready. Given the recent NSA advisory, Schneier's report on P-256 and Google's decision to move away from it, we should consider the possibility of a classical cryptanalytic breakthrough too.\nBitcoin developers are now prioritizing PQ signatures, but what if it's already too late? How do you securely migrate funds if the signatures required to authorize the migration can already be forged?\nEven a fully PQ-ready exchange can't solve this at the protocol level.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "They don't. It's the cryptocurrencies which need to be upgraded to newer crypto.",
+          "author": "unknown",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "50748198",
+      "title": "Ask HN: Freelance Programmers – Where are you pivoting?",
+      "link": "https://news.ycombinator.com/item?id=50748198",
+      "domain": "news.ycombinator.com",
+      "author": "brokegrammer",
+      "score": 8,
+      "comment_count": 12,
+      "created_ts": 1796315057,
+      "is_internal": true,
+      "post_text": "Now that AI can code complex projects with ease, companies can simply give a junior programmer or someone with basic tech skills a Claude subscription and a harness to build whatever they need.<p>So, where are you pivoting next since you can no longer rely on programming as your main source of income?",
+      "is_ask_hn": true,
+      "matched_keywords": [
+        "freelance"
+      ],
+      "comments": [
+        {
+          "top": "On the junior question. When I started coding with Cursor, about a year and a half ago, I had to watch every step, like with a junior. It wrote tests that only tested its own mocks. Now, with a well-tuned harness, my agents write clean code with good tests and comments. The difference was the harness, and it took me a lot of work to tune. A junior with a subscription gets the first version of that story.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Not sure you need pivoting, there are still plenty of small companies with noone internally that can use AI to actually do the job so plenty of oppportunities there in my opinion",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "How do you align this opinion this with the fact that the data disagrees?",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "Into one niche I know well, travel for me. People pay for someone who gets their problem more than for the code",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "As in you're becoming a travel agent?",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "Not really, I was and now I'm building a tool for people planning their own trips.",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        },
+        {
+          "top": "code is commodity now\nhiding it is silly\nso now its something u standardize & optimize for everyone\nif u have a business in mind, ur welcome to contribute to \nhttps://github.com/systemaccounting/gradienterp\n while running the business\nits like oracle, but openly developed by business owners who want to profit from automating everything and passing on the benefits to consumers",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "First it was junior programmers not being hired at all, now they're all we need. Which is it?",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "You don't need new junior programmers; you leverage existing ones. You just stick with people in the IT department. If someone knows how to install Windows, you can have them do development.",
+              "author": "unknown",
+              "depth": 1
+            },
+            {
+              "text": "As an end user, I wouldn't pay for such software.",
+              "author": "unknown",
+              "depth": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50742959",
+      "title": "Tell HN: Cloudflare added spending limit (finally)",
+      "link": "https://news.ycombinator.com/item?id=50742959",
+      "domain": "news.ycombinator.com",
+      "author": "amenghra",
+      "score": 8,
+      "comment_count": 1,
+      "created_ts": 1796289273,
+      "is_internal": true,
+      "post_text": "This was posted a couple weeks ago but seems to have gone un-noticed in our community: Cloudflare recently added spending limit (marked as a beta feature for now).<p>Whether you use&#x2F;care about Cloudflare or not, this is (IMHO) a great direction for cloud services to be headed when thinking about single developers or small startups. We&#x27;ve all read&#x2F;know about the horror stories of people waking up to crazy &quot;runaway&quot; cloud bills such as Troy Hunt&#x27;s story (https:&#x2F;&#x2F;www.troyhunt.com&#x2F;how-i-got-pwned-by-my-cloud-costs&#x2F;).<p>It&#x27;s certainly a tricky balance to strike and it&#x27;s good to let the developer decide between the various tradeoffs.<p>Cloudflare blog post: https:&#x2F;&#x2F;developers.cloudflare.com&#x2F;billing&#x2F;manage&#x2F;spend-management&#x2F; and there&#x27;s also some good discussion here: https:&#x2F;&#x2F;community.cloudflare.com&#x2F;t&#x2F;setting-up-a-spending-limit&#x2F;382846<p>Hackernews post which didn&#x27;t get much upvotes: https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50504919",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "balance",
+        "management"
+      ],
+      "comments": [
+        {
+          "top": "BTW, I don't work for Cloudflare and my life doesn't depend on their existence. They seem to belong to a collection of tech companies whose products live on a very complex good-vs-evil spectrum. You and me won't agree which way they lean. I'm just hoping they continue building features that do more good than evil for the larger Internet <fingers crossed emoji> but maybe I'm being myopic by ignoring some of the really evil stuff they are doing.",
+          "author": "unknown",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "50757609",
+      "title": "Ask HN: Why are so many of the 'new' posts so quickly [dead] these days?",
+      "link": "https://news.ycombinator.com/item?id=50757609",
+      "domain": "news.ycombinator.com",
+      "author": "jMyles",
+      "score": 7,
+      "comment_count": 10,
+      "created_ts": 1796369898,
+      "is_internal": true,
+      "post_text": "Looking at &#x2F;newest right now, and 15 of the newest 30 posts are [dead].<p>Anecdotally it seems to me that the &#x2F;newest posts becoming [dead] has steadily become more frequent.<p>None of the [dead] at this moment seem to violate any rules (which is actually unusual; typically something like 10% of &#x2F;newest violate the guideline, &quot;If they&#x27;d cover it on TV news, it&#x27;s probably off-topic.&quot;). A couple immediately seem like obvious spam, so that makes sense, and a couple others don&#x27;t use the original title, though I don&#x27;t know how typical it is to flag for that.<p>Four of the flagged are Show HN which seem to be legit projects.  One is a blog post, which, while it didn&#x27;t hold my attention, seems to be human-authored and posted in good faith.<p>So my questions are: do you browse &#x2F;newest&#x2F; ?  Do you flag often?  And on what basis?  Can I be helpful by flagging more?  Do we as a community need to flag less?",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": [
+        {
+          "top": "dang answered this recently: \nhttps://news.ycombinator.com/item?id=50649977",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Gotcha - I missed that.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "To me happened also 4 days ago, immediately went dead, and I didnot undertand why",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Lol, happened to me as well, yesterday we had prepared our HN post, it immediately went dead",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "it's bad \"ai detection\" filters\nThing many times, a person writes a comment or posts then uses \"correct grammer only\" in mac context menu editor and guess what?\nAfter that HN detects it as \"written by ai\" and it goes dead.\nPeople write the comment but proof reading is too much work so they use AI for that and HN mods for some reason think this should not be acceptable.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "I think people are also just using AI to promote themself with 0 effort - so maybe that is good thing?",
+          "author": "unknown",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "50754434",
+      "title": "Ask HN: How to present my work (Internet and Software) to 3rd graders?",
+      "link": "https://news.ycombinator.com/item?id=50754434",
+      "domain": "news.ycombinator.com",
+      "author": "recvonline",
+      "score": 7,
+      "comment_count": 0,
+      "created_ts": 1796343083,
+      "is_internal": true,
+      "post_text": "I work as a Software Engineer, mostly web services, but I hack on all sorts of things. I got asked to present my work in front of 3rd graders (really just 20-30mins). This class got Chromebooks for the first time this year. And the teacher also asked if I could get a little bit into safety online (they aren&#x27;t allowed to use Google yet, but will so soon).<p>Any ideas how to phrase or present work for this type of audience? :) How can I &quot;wow&quot; them, show the magic of the internet, and in a fun way, maybe explain which sites to trust?",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": []
+    },
+    {
+      "id": "50765512",
+      "title": "Ask HN: Is building a SaaS business still worth it?",
+      "link": "https://news.ycombinator.com/item?id=50765512",
+      "domain": "news.ycombinator.com",
+      "author": "speedylight",
+      "score": 6,
+      "comment_count": 12,
+      "created_ts": 1796411983,
+      "is_internal": true,
+      "post_text": "I am specifically talking about small - medium scale SaaS type online services… it’s so easy to build fully functional web apps with AI, like with a couple prompts to Gemini Neon it was able to build a very damn good photo editor and all that capability costs me is $20&#x2F;month, I didn’t even have to look at the code I just told it what to do and the end result was nearly flawless. I’ve always dreamed of building an online business to get my butt out of the work force but it feels like a waste of time to try.",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": [
+        {
+          "top": "Building got cheap, getting anyone to care didn't. Most of my time now goes on finding the people with the problem not on code.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "Yes, but you need to have some other advantage than just the software. This could be network effects (the other people using your app), deals you sign with other companies, or tackling something that’s hard.\nOther advantages could be scale: if it’s cheaper for you to split the costs among multiple customers and offer a low price than it would be for someone to host it for just their own usage.\nFor my company’s platform we use custom hardware for certain things that makes it hard to clone with just EC2.\nBut the days of charging high prices for what is essentially just a CRUD app and a database are over.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "This is the only real answer here. I think that the real moats such as network effects, proprietary data sets, customer contracts, etc are still present and unlikely to go away because software is now cheap.\nSalesforce will still print money. Existing corporate users will not migrate because it already works.\nAdobe will still print money. There are already really strong competitors to their products but everyone already knows how to use Adobe software.\nAlltrails. They have their trail data and the digital and literal logistics needed to improve that trail data.\nDating websites. They have network effects from existing userbases. They will also continue to print money.\nThe list goes on and on.\nYou, as a software engineer, cannot recreate any existing SaaS or online product right now in a 1:1 fashion. Even if you literally recreated a complete technical representation of a major software product right now with absolutely no degradation in quality you will still fail.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        },
+        {
+          "top": "I think that what would make a business worth it isn't just providing software but having durable added value. So like make something where either there are network effects or where the more people use the service the more value they get. (like they are uploading their data and receiving insights and the more data the thing has the better the insights become) It's hard for somebody to switch from Spotify to apple music because Spotify already knows their preferences from their years of listen history... So something that follows that model. but if it's just like widget for adjusting pictures using some mathematical formula... that might be hard to make that work as a business because I could just go on claude and say make a widget to adjust photos using this mathematical formula and it will just build it. There is no durable added value over time.",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "I recently checked Adobe, Figma and other SaaS companies who report finances publicly, they all reporting revenue growth within 10-30% with slightly lower margins (down 1-4%).",
+          "author": "unknown",
+          "replies": []
+        },
+        {
+          "top": "the service part of SaaS is what people forget. Yes you can build stuff with AI but do you really want to maintain 10 different apps when you should be focusing on your actual main work. E.g. If I run a pizza store business I would still hire someone to setup my payments systems and website. I can may be use AI to build it, but is it worth my time to maintain it, troubleshoot it when I should be focusing on how to get more revenue in my pizza store.",
+          "author": "unknown",
+          "replies": [
+            {
+              "text": "Why are there 10 different apps? If we assume the pizza store owner has been AI pilled, there's just the Claude app, and you ask it how much flour you got left and you have it in your Gmail, emailing around for cheaper flour that's just as good to lower costs, and you also ask it to do advertising for you on Facebook and even have it manage your doordash integration for you. At most you get your nephew who's good with computers to talk to it for you while you concentrate on making good pizza.",
+              "author": "unknown",
+              "depth": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50730078",
+      "title": "A Breadth-First Search for Industry Problems Worth Solving (Retail Edition)",
+      "link": "https://news.ycombinator.com/item?id=50730078",
+      "domain": "news.ycombinator.com",
+      "author": "alikafridi",
+      "score": 6,
+      "comment_count": 0,
+      "created_ts": 1796224354,
+      "is_internal": true,
+      "post_text": "I&#x27;m a partner at a thesis-driven VC firm. A big part of our job is finding market problems or opportunities worth building&#x2F;backing companies around - often prior to meeting founders in the spaces.<p>Historically we&#x27;ve done that through primary research: lots of time with customers&#x2F;experts&#x2F;operators in a few key sectors. It works, but it&#x27;s slow and limited in the scope of how much ground one can cover.<p>I&#x27;ve been interested in creating more systematic ways to do some of the early waves of the research, primarily the initial breadth-first search to find a long list of ideas to pick from and dive deeper into.<p>I thought I&#x27;d share one such experiment I&#x27;ve been testing for anyone interested in leveraging LLMs for market analysis (especially private markets or for ideation &#x2F; startups). The idea is to do ongoing feed analysis on dozens of podcasts across chosen markets to look for specific insights that could signal opportunity (in this case market problems or challenges).<p>The first run covers retail and ecommerce as a broad space. Specifically dove into 500+ episodes  in this case from 11 podcasts to uncover problems that operators &amp; insiders see on the ground. I used AssemblyAI to transcribe the 500 episodes, then Gemini + Claude parsed each transcript to pull out 4,500+ problem statements which were then clustered into 128 major problems across 17 themes.<p>Sharing the list in case this resonates with anyone interested in finding market opportunities to tackle with LLMs. Would love to trade notes or hear about others&#x27; experiments if anyone has played with things here or has ideas on how to parse markets.<p>Overview image with the 128 problems: https:&#x2F;&#x2F;afridi.io&#x2F;img&#x2F;retail-problems-2026.png<p>Full post with more info on each problem and quotes relating to problems: https:&#x2F;&#x2F;afridi.io&#x2F;retail-problems-2026",
+      "is_ask_hn": false,
+      "matched_keywords": [
+        "meeting"
+      ],
+      "comments": []
+    },
+    {
+      "id": "50737681",
+      "title": "Ask HN: Do AI companies want an AI pause/slowdown for selfish reasons?",
+      "link": "https://news.ycombinator.com/item?id=50737681",
+      "domain": "news.ycombinator.com",
+      "author": "amichail",
+      "score": 6,
+      "comment_count": 6,
+      "created_ts": 1796251829,
+      "is_internal": true,
+      "post_text": "In particular, a pause&#x2F;slowdown would reduce their expenses and allow them to be profitable.<p>So do you think this is just about profits and little if anything to do with genuine AI safety concerns?",
+      "is_ask_hn": true,
+      "matched_keywords": [],
+      "comments": []
+    }
+  ]
+}
